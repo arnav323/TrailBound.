@@ -1,61 +1,97 @@
+
 *{
     box-sizing: border-box;
+}
+
+:root{
+    --dark-green: #163b2c;
+    --forest: #20543c;
+    --green: #2f7650;
+    --light-green: #e5f1e8;
+    --cream: #f5f7f2;
+    --white: #ffffff;
+    --text: #26352d;
+    --muted: #6b7c70;
+    --border: #dce6dd;
+    --red: #b83c3c;
+    --shadow: 0 5px 20px rgba(22,59,44,0.08);
+    --shadow-hover: 0 12px 28px rgba(22,59,44,0.13);
 }
 
 body{
     margin: 0;
     padding: 0;
-    background-color: #eef2f7;
-    color: #1f2937;
+    background-color: var(--cream);
+    color: var(--text);
     font-family: Arial, sans-serif;
+    line-height: 1.6;
 }
 
 /* Header */
 
 header{
-    background-color: #14213d;
+    background: linear-gradient(135deg, #163b2c, #245b40);
     color: white;
-    padding: 20px 8%;
+    padding: 22px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
 }
 
 header h2{
     margin: 0;
+    font-size: 27px;
+    letter-spacing: 0.5px;
 }
 
 header p{
     margin: 5px 0 0;
+    color: #d2e6d8;
+    font-size: 14px;
 }
 
 #logoutButton{
     float: none;
-    background-color: darkred;
+    background: #b84040;
     margin: 0;
+}
+
+#logoutButton:hover{
+    background: #983232;
 }
 
 /* General Buttons */
 
 button{
-    background-color: #166534;
+    background: linear-gradient(135deg, #2f7650, #245b40);
     color: white;
     border: none;
-    padding: 10px 16px;
-    border-radius: 6px;
+    padding: 11px 18px;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 15px;
+    font-weight: bold;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 3px 8px rgba(32,84,60,0.15);
 }
 
 button:hover{
-    background-color: #14532d;
+    background: linear-gradient(135deg, #245b40, #163b2c);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(32,84,60,0.2);
+}
+
+button:active{
+    transform: translateY(0);
 }
 
 button:disabled{
     opacity: 0.6;
     cursor: not-allowed;
+    transform: none;
 }
 
 .hidden{
@@ -65,8 +101,8 @@ button:disabled{
 /* Login and Signup */
 
 #authPage{
-    padding: 40px 5%;
-    min-height: 70vh;
+    padding: 50px 5%;
+    min-height: 75vh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -74,16 +110,19 @@ button:disabled{
 
 .auth-box{
     width: 100%;
-    max-width: 420px;
+    max-width: 440px;
     background-color: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: var(--shadow-hover);
+    border: 1px solid var(--border);
 }
 
 .auth-box h1{
     margin-top: 0;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
+    color: var(--dark-green);
+    font-size: 30px;
 }
 
 .auth-box form{
@@ -92,8 +131,11 @@ button:disabled{
 
 .auth-box label{
     display: block;
-    margin-top: 12px;
+    margin-top: 15px;
     margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #3c5144;
 }
 
 .auth-box input{
@@ -110,22 +152,26 @@ button:disabled{
     text-align: center;
     margin-top: 20px;
     overflow-wrap: break-word;
+    color: var(--muted);
 }
 
 #switchButton{
     background: none;
-    color: darkgreen;
+    color: var(--green);
     padding: 0;
     font-weight: bold;
+    box-shadow: none;
 }
 
 #switchButton:hover{
     text-decoration: underline;
     background: none;
+    transform: none;
+    box-shadow: none;
 }
 
 #authMessage{
-    color: orangered;
+    color: #d04444;
     margin-bottom: 10px;
 }
 
@@ -138,41 +184,48 @@ button:disabled{
 input,
 select{
     width: 100%;
-    padding: 10px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
+    padding: 12px;
+    border: 1px solid #d4dfd6;
+    border-radius: 8px;
     font-size: 15px;
-    background-color: white;
+    background-color: #fbfdfb;
+    color: var(--text);
+    transition: border 0.2s, box-shadow 0.2s;
 }
 
 input:focus,
 select:focus{
     outline: none;
-    border-color: #166534;
+    border-color: #419166;
+    box-shadow: 0 0 0 3px rgba(65,145,102,0.13);
+    background-color: white;
 }
 
 /* Home Page */
 
 #homePage,
 #plannerPage{
-    padding: 35px 8%;
+    padding: 40px 8%;
 }
 
 .welcome{
-    background-color: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin-bottom: 30px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    background: linear-gradient(135deg, #e1efe4, #f0f7ee);
+    padding: 32px;
+    border-radius: 18px;
+    margin-bottom: 35px;
+    box-shadow: var(--shadow);
+    border: 1px solid #d2e5d5;
 }
 
 .welcome h1{
     margin-top: 0;
-    color: #14213d;
+    color: var(--dark-green);
+    font-size: 32px;
 }
 
 .welcome p{
-    line-height: 1.6;
+    line-height: 1.8;
+    color: #52675a;
 }
 
 /* Dashboard Heading */
@@ -182,12 +235,14 @@ select:focus{
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
     flex-wrap: wrap;
 }
 
 .dashboard-heading h2{
     margin: 0;
+    color: var(--dark-green);
+    font-size: 25px;
 }
 
 /* Create Trip Form */
@@ -196,20 +251,25 @@ select:focus{
     width: 100%;
     max-width: 600px;
     background-color: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin-bottom: 25px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
 }
 
 .form-box h2{
     margin-top: 0;
+    color: var(--dark-green);
 }
 
 .form-box label{
     display: block;
     margin-top: 15px;
     margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #3c5144;
 }
 
 .form-box input,
@@ -222,12 +282,17 @@ select:focus{
 }
 
 .cancel-btn{
-    background-color: #6b7280;
+    background: #758278;
     margin-left: 10px;
+    box-shadow: none;
 }
 
 .cancel-btn:hover{
-    background-color: #4b5563;
+    background: #59675d;
+}
+
+.cancel-btn:active{
+    background: #48554c;
 }
 
 /* Trip Cards */
@@ -235,25 +300,34 @@ select:focus{
 .trip-list{
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    gap: 22px;
 }
 
 .trip-card{
     background-color: white;
-    padding: 22px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
     min-width: 0;
     overflow-wrap: break-word;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.trip-card:hover{
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
 }
 
 .trip-card h3{
     margin-top: 0;
-    color: #14213d;
+    color: var(--dark-green);
+    font-size: 21px;
 }
 
 .trip-card p{
-    line-height: 1.5;
+    line-height: 1.7;
+    color: #5c6b60;
 }
 
 .trip-card button{
@@ -263,51 +337,59 @@ select:focus{
 /* Planner */
 
 .back-btn{
-    background-color: #374151;
+    background: #53665a;
     margin-bottom: 20px;
+    box-shadow: none;
 }
 
 .back-btn:hover{
-    background-color: #1f2937;
+    background: #35483c;
 }
 
 .planner-heading{
-    background-color: white;
-    padding: 25px;
-    border-radius: 12px;
-    margin-bottom: 25px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    background: linear-gradient(135deg, #e1efe4, #f3f8f1);
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
     overflow-wrap: break-word;
+    border: 1px solid #d2e5d5;
 }
 
 .planner-heading h1{
     margin-top: 0;
-    color: #14213d;
+    color: var(--dark-green);
+    font-size: 30px;
 }
 
 .planner-heading p{
     margin-bottom: 0;
+    color: #52675a;
+    line-height: 1.8;
 }
 
 /* Sections */
 
 .section-box{
     background-color: white;
-    padding: 25px;
-    border-radius: 12px;
+    padding: 30px;
+    border-radius: 16px;
     margin-bottom: 25px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: var(--shadow);
     min-width: 0;
     overflow-wrap: break-word;
+    border: 1px solid var(--border);
 }
 
 .section-box h2{
     margin-top: 0;
-    color: #14213d;
+    color: var(--dark-green);
+    font-size: 23px;
 }
 
 .section-box p{
-    line-height: 1.6;
+    line-height: 1.7;
+    color: #53645a;
 }
 
 /* Packing Progress */
@@ -315,7 +397,7 @@ select:focus{
 .progress-container{
     width: 100%;
     height: 18px;
-    background-color: #e5e7eb;
+    background-color: #e7eee8;
     border-radius: 20px;
     overflow: hidden;
     margin-top: 15px;
@@ -324,14 +406,15 @@ select:focus{
 #progressBar{
     height: 100%;
     width: 0%;
-    background-color: #16a34a;
+    background: linear-gradient(90deg, #419166, #20543c);
     border-radius: 20px;
-    transition: width 0.3s;
+    transition: width 0.4s ease;
 }
 
 #progressText{
     margin-top: 10px;
     font-weight: bold;
+    color: var(--green);
 }
 
 /* Packing List */
@@ -345,9 +428,14 @@ select:focus{
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 12px;
-    border-bottom: 1px solid #e5e7eb;
+    padding: 14px;
+    border-bottom: 1px solid #edf1ed;
     min-width: 0;
+    transition: background 0.2s;
+}
+
+.packing-item:hover{
+    background-color: #f7faf7;
 }
 
 .packing-item label{
@@ -357,21 +445,26 @@ select:focus{
     flex: 1;
     min-width: 0;
     overflow-wrap: break-word;
+    color: #405448;
 }
 
 .packing-item input{
     width: auto;
     flex-shrink: 0;
+    accent-color: #2f7650;
+    cursor: pointer;
 }
 
 .packing-item button{
-    background-color: darkred;
-    padding: 7px 10px;
+    background: #b84040;
+    padding: 7px 11px;
     flex-shrink: 0;
+    font-size: 13px;
+    box-shadow: none;
 }
 
 .packing-item button:hover{
-    background-color: #991b1b;
+    background: #983232;
 }
 
 /* Add Items */
@@ -380,7 +473,7 @@ select:focus{
     display: flex;
     gap: 10px;
     width: 100%;
-    margin-top: 15px;
+    margin-top: 18px;
 }
 
 .add-item input{
@@ -396,20 +489,21 @@ select:focus{
 
 .section-box small{
     display: block;
-    color: #6b7280;
-    line-height: 1.5;
+    color: #7a887e;
+    line-height: 1.6;
     margin-top: 15px;
 }
 
 /* Delete Trip */
 
 .delete-btn{
-    background-color: darkred;
+    background: #b84040;
     margin-bottom: 20px;
+    box-shadow: none;
 }
 
 .delete-btn:hover{
-    background-color: #991b1b;
+    background: #983232;
 }
 
 /* Responsive Layout */
@@ -443,7 +537,7 @@ select:focus{
     }
 
     .auth-box{
-        padding: 22px;
+        padding: 25px;
     }
 
     .trip-list{
